@@ -603,6 +603,49 @@
     .value-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; }
     .value-card p { color: var(--ink-muted); font-size: 0.94rem; }
 
+    /* ===== Klien & Mitra ===== */
+    .clients-block { margin-top: 40px; }
+    .clients-head { display: grid; grid-template-columns: 1.1fr 1fr; gap: 14px 46px; align-items: end; margin-bottom: 24px; }
+    .clients-lede { color: var(--ink-muted); font-size: 1rem; line-height: 1.75; margin: 0; }
+    .clients-stats { display: flex; flex-wrap: wrap; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 30px; padding: 16px 0; }
+    .clients-stats > div { flex: 1 1 0; padding: 0 24px; border-left: 1px solid var(--border); min-width: 150px; }
+    .clients-stats > div:first-child { border-left: none; padding-left: 0; }
+    .client-stat-num { font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.15; display: block; margin-bottom: 3px; }
+    .client-stat-lbl { color: var(--ink-muted); font-size: 0.86rem; }
+    .marquee { overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--card); padding: 15px 0; margin-bottom: 16px; }
+    .marquee-track { display: flex; width: max-content; animation: mqScroll 38s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    @keyframes mqScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+    .mq-set { display: flex; align-items: center; gap: 12px; padding-right: 12px; }
+    .mq-badge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px 8px 9px; border-radius: 999px; border: 1px solid var(--border); background: transparent; white-space: nowrap; }
+    .mq-mono { display: inline-flex; width: 30px; height: 30px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-weight: 800; font-size: 0.8rem; align-items: center; justify-content: center; }
+    .mq-badge strong { font-size: 0.9rem; font-weight: 600; letter-spacing: 0.01em; }
+    .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .client-card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 20px 20px; overflow: hidden; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+    .client-card::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--accent); opacity: 0; transition: opacity 0.3s; }
+    .client-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .client-card:hover::before { opacity: 1; }
+    .client-mono { display: inline-flex; width: 46px; height: 46px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .client-card h3 { font-size: 1.13rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .client-card p { color: var(--ink-muted); font-size: 0.92rem; line-height: 1.7; margin: 0; }
+    .client-idx { position: absolute; top: 16px; right: 18px; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; color: var(--ink-faint); opacity: .5; line-height: 1; }
+    .clients-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; border-top: 1px dashed var(--border); padding-top: 22px; }
+    .clients-cta p { margin: 0; color: var(--ink-muted); font-size: 0.97rem; max-width: 62ch; }
+    .clients-cta p strong { color: var(--ink); }
+    @media (max-width: 960px) {
+      .clients-head { grid-template-columns: 1fr; align-items: start; }
+      .clients-grid { grid-template-columns: 1fr; }
+      .clients-stats > div { padding: 0 14px; }
+    }
+    @media (max-width: 640px) {
+      .client-stat-num { font-size: 1.3rem; }
+      .clients-stats { flex-direction: column; }
+      .clients-stats > div { border-left: none; padding: 10px 0; min-width: 0; }
+      .clients-stats > div + div { border-top: 1px solid var(--border); }
+      .clients-cta { flex-direction: column; align-items: flex-start; }
+    }
+
     /* ==================== ETALASE ==================== */
     .filter-bar {
       display: flex;
@@ -1381,6 +1424,87 @@
             <span class="value-idx">03</span>
             <h3>Jadwal Terukur</h3>
             <p>Alur produksi terjadwal memastikan setiap pesanan selesai sesuai tenggat yang disepakati bersama.</p>
+          </div>
+        </div>
+
+        <div class="clients-block reveal">
+          <div class="clients-head">
+            <div>
+              <span class="section-eyebrow">Klien &amp; Mitra</span>
+              <h2 class="section-title">Dipercaya Berbagai <em>Kalangan</em></h2>
+            </div>
+            <p class="clients-lede">Sejak 2018, workshop kami menangani pesanan konveksi dari berbagai kalangan — institusi pendidikan, perusahaan, komunitas, hingga brand lokal — dengan standar jahitan yang sama untuk pesanan kecil maupun skala besar.</p>
+          </div>
+
+          <div class="clients-stats">
+            <div><span class="client-stat-num">100+</span><span class="client-stat-lbl">Mitra bisnis &amp; klien terlayani</span></div>
+            <div><span class="client-stat-num">5,0</span><span class="client-stat-lbl">Rating Google Maps</span></div>
+            <div><span class="client-stat-num">2018</span><span class="client-stat-lbl">Beroperasi sejak</span></div>
+          </div>
+
+          <div class="marquee" aria-label="Segmen klien yang sudah menitipkan pesanan ke JLA Convection">
+            <div class="marquee-track">
+              <div class="mq-set">
+                <span class="mq-badge"><span class="mq-mono">S</span><strong>Sekolah &amp; Pesantren</strong></span>
+                <span class="mq-badge"><span class="mq-mono">P</span><strong>Perusahaan &amp; Kantor</strong></span>
+                <span class="mq-badge"><span class="mq-mono">K</span><strong>Komunitas &amp; Klub</strong></span>
+                <span class="mq-badge"><span class="mq-mono">B</span><strong>Brand &amp; UMKM</strong></span>
+                <span class="mq-badge"><span class="mq-mono">E</span><strong>Event &amp; Kegiatan</strong></span>
+                <span class="mq-badge"><span class="mq-mono">I</span><strong>Instansi &amp; Organisasi</strong></span>
+              </div>
+              <div class="mq-set" aria-hidden="true">
+                <span class="mq-badge"><span class="mq-mono">S</span><strong>Sekolah &amp; Pesantren</strong></span>
+                <span class="mq-badge"><span class="mq-mono">P</span><strong>Perusahaan &amp; Kantor</strong></span>
+                <span class="mq-badge"><span class="mq-mono">K</span><strong>Komunitas &amp; Klub</strong></span>
+                <span class="mq-badge"><span class="mq-mono">B</span><strong>Brand &amp; UMKM</strong></span>
+                <span class="mq-badge"><span class="mq-mono">E</span><strong>Event &amp; Kegiatan</strong></span>
+                <span class="mq-badge"><span class="mq-mono">I</span><strong>Instansi &amp; Organisasi</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="clients-grid">
+            <article class="client-card">
+              <span class="client-idx">01</span>
+              <span class="client-mono">S</span>
+              <h3>Sekolah &amp; Pesantren</h3>
+              <p>Seragam harian, jas almamater, kaos praktik, hingga mukena untuk institusi pendidikan — pesanan massal tetap dicek satu per satu.</p>
+            </article>
+            <article class="client-card">
+              <span class="client-idx">02</span>
+              <span class="client-mono">P</span>
+              <h3>Perusahaan &amp; Kantor</h3>
+              <p>Seragam kerja custom dengan bordir logo: tim lapangan, gudang, hingga front office.</p>
+            </article>
+            <article class="client-card">
+              <span class="client-idx">03</span>
+              <span class="client-mono">K</span>
+              <h3>Komunitas &amp; Klub</h3>
+              <p>Jersey, kaos gathering, dan merchandise komunitas — pas untuk anggota dengan banyak ukuran.</p>
+            </article>
+            <article class="client-card">
+              <span class="client-idx">04</span>
+              <span class="client-mono">B</span>
+              <h3>Brand &amp; UMKM</h3>
+              <p>Produksi apparel brand lokal: dari sampling per model sampai produksi massal siap jual.</p>
+            </article>
+            <article class="client-card">
+              <span class="client-idx">05</span>
+              <span class="client-mono">E</span>
+              <h3>Event &amp; Kegiatan</h3>
+              <p>Kaos acara untuk seminar, family day, lomba, dan kegiatan sekolah — produksi terukur, deadline aman.</p>
+            </article>
+            <article class="client-card">
+              <span class="client-idx">06</span>
+              <span class="client-mono">I</span>
+              <h3>Instansi &amp; Organisasi</h3>
+              <p>Seragam organisasi, takmir, arisan, dan kegiatan sosial dengan hasil rapi dan seragam.</p>
+            </article>
+          </div>
+
+          <div class="clients-cta">
+            <p><strong>Butuh mitra produksi untuk instansi, komunitas, atau brand Anda?</strong> Ceritakan kebutuhannya — tim kami bantu dari pemilihan bahan sampai jadwal serah terima.</p>
+            <a href="https://wa.me/6289520638414?text=Halo,%20Admin.%20Saya%20ingin%20konsultasi%20kebutuhan%20konveksi%20untuk%20komunitas/instansi/brand%20kami." target="_blank" rel="noopener" class="btn btn-primary">Konsultasi via WhatsApp</a>
           </div>
         </div>
       </div>
